@@ -1,0 +1,405 @@
+[
+  {
+    "query": "Де зараз моя посилка 30100000000001?",
+    "total_steps": 4,
+    "total_time_ms": 3290,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Де зараз моя посилка 30100000000001?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "30100000000001"
+            },
+            "id": "call_Nm2fcEXjGaEslBD6enCQJp0y",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:53.135110+00:00",
+        "duration_ms": 884,
+        "elapsed_ms": 884
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "track_parcel({'ttn': '30100000000001'})",
+        "output": "{\"ttn\": \"30100000000001\", \"status\": \"в дорозі\", \"city\": \"Дніпро\", \"branch\": 4, \"arrived_at\": null}",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "30100000000001"
+            },
+            "id": "call_Nm2fcEXjGaEslBD6enCQJp0y",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:53.137726+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 886
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"ttn\": \"30100000000001\", \"status\": \"в дорозі\", \"city\": \"Дніпро\", \"branch\": 4, \"arrived_at\": null}",
+        "output": "Ваша посилка з номером 30100000000001 зараз перебуває в дорозі до відділення №4 у місті Дніпро. Як тільки вона прибуде у відділення, я зможу надати додаткову інформацію.",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:54.246999+00:00",
+        "duration_ms": 1109,
+        "elapsed_ms": 1996
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Оформи свою останню відповідь у структурованому вигляді. У answer перенеси текст цієї відповіді без змін і не згадуй у ньому інструменти. Під час роботи викликались інструменти: ['track_parcel'].",
+        "output": "answer='Ваша посилка з номером 30100000000001 зараз перебуває в дорозі до відділення №4 у місті Дніпро. Як тільки вона прибуде у відділення, я зможу надати додаткову інформацію.' confidence=1.0 sources=['track_parcel']",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:55.541111+00:00",
+        "duration_ms": 1294,
+        "elapsed_ms": 3290
+      }
+    ]
+  },
+  {
+    "query": "Скільки коштує відправити посилку 1.5 кг з Києва до Львова і посилку 8 кг з Києва до Одеси?",
+    "total_steps": 4,
+    "total_time_ms": 2856,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Скільки коштує відправити посилку 1.5 кг з Києва до Львова і посилку 8 кг з Києва до Одеси?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "calculate_delivery_cost",
+            "args": {
+              "city_from": "Київ",
+              "city_to": "Львів",
+              "weight_kg": 1.5
+            },
+            "id": "call_S4JdOhbdZbu92PYc7w0mQfgK",
+            "type": "tool_call"
+          },
+          {
+            "name": "calculate_delivery_cost",
+            "args": {
+              "city_from": "Київ",
+              "city_to": "Одеса",
+              "weight_kg": 8
+            },
+            "id": "call_88T0jznbet2CA8G1fOmQjhq8",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:56.553246+00:00",
+        "duration_ms": 1011,
+        "elapsed_ms": 1011
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "calculate_delivery_cost({'city_from': 'Київ', 'city_to': 'Львів', 'weight_kg': 1.5}); calculate_delivery_cost({'city_from': 'Київ', 'city_to': 'Одеса', 'weight_kg': 8})",
+        "output": "{\"city_from\": \"Київ\", \"city_to\": \"Львів\", \"weight_kg\": 1.5, \"price_uah\": 70}\n{\"city_from\": \"Київ\", \"city_to\": \"Одеса\", \"weight_kg\": 8.0, \"price_uah\": 110}",
+        "tool_calls": [
+          {
+            "name": "calculate_delivery_cost",
+            "args": {
+              "city_from": "Київ",
+              "city_to": "Львів",
+              "weight_kg": 1.5
+            },
+            "id": "call_S4JdOhbdZbu92PYc7w0mQfgK",
+            "type": "tool_call"
+          },
+          {
+            "name": "calculate_delivery_cost",
+            "args": {
+              "city_from": "Київ",
+              "city_to": "Одеса",
+              "weight_kg": 8
+            },
+            "id": "call_88T0jznbet2CA8G1fOmQjhq8",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:56.555862+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 1014
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"city_from\": \"Київ\", \"city_to\": \"Одеса\", \"weight_kg\": 8.0, \"price_uah\": 110}",
+        "output": "Вартість доставки:\n\n- Посилка 1,5 кг з Києва до Львова — 70 грн.\n- Посилка 8 кг з Києва до Одеси — 110 грн.",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:57.483420+00:00",
+        "duration_ms": 927,
+        "elapsed_ms": 1942
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Оформи свою останню відповідь у структурованому вигляді. У answer перенеси текст цієї відповіді без змін і не згадуй у ньому інструменти. Під час роботи викликались інструменти: ['calculate_delivery_cost'].",
+        "output": "answer='Вартість доставки:\\n\\n- Посилка 1,5 кг з Києва до Львова — 70 грн.\\n- Посилка 8 кг з Києва до Одеси — 110 грн.' confidence=1.0 sources=['calculate_delivery_cost']",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:58.397901+00:00",
+        "duration_ms": 914,
+        "elapsed_ms": 2856
+      }
+    ]
+  },
+  {
+    "query": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+    "total_steps": 6,
+    "total_time_ms": 4380,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_1e1ghdygfXrK2m3TLz1k5Uyr",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:59.122361+00:00",
+        "duration_ms": 724,
+        "elapsed_ms": 724
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "list_parcels({'status': 'у відділенні'})",
+        "output": "[{\"ttn\": \"30100000000002\", \"status\": \"у відділенні\", \"city\": \"Київ\", \"branch\": 8, \"arrived_at\": \"2026-12-16\"}, {\"ttn\": \"30100000000003\", \"status\": \"у відділенні\", \"city\": \"Одеса\", \"branch\": 2, \"arrived_at\": \"2026-12-09\"}]",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_1e1ghdygfXrK2m3TLz1k5Uyr",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:59.124250+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 725
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "[{\"ttn\": \"30100000000002\", \"status\": \"у відділенні\", \"city\": \"Київ\", \"branch\": 8, \"arrived_at\": \"2026-12-16\"}, {\"ttn\": \"30100000000003\", \"status\": \"у відділенні\", \"city\": \"Одеса\", \"branch\": 2, \"arrived_at\": \"2026-12-09\"}]",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "30100000000002"
+            },
+            "id": "call_7uWjf90AkaFcXP64iUiVT4lF",
+            "type": "tool_call"
+          },
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "30100000000003"
+            },
+            "id": "call_lhgPbK5Ar6MTfZq6dw9cpNTN",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:59.939346+00:00",
+        "duration_ms": 815,
+        "elapsed_ms": 1541
+      },
+      {
+        "step": 4,
+        "node": "tools",
+        "input": "check_storage_fee({'ttn': '30100000000002'}); check_storage_fee({'ttn': '30100000000003'})",
+        "output": "{\"ttn\": \"30100000000002\", \"days_in_branch\": 4, \"free_days\": 7, \"paid_days\": 0, \"fee_uah\": 0}\n{\"ttn\": \"30100000000003\", \"days_in_branch\": 11, \"free_days\": 7, \"paid_days\": 4, \"fee_uah\": 80}",
+        "tool_calls": [
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "30100000000002"
+            },
+            "id": "call_7uWjf90AkaFcXP64iUiVT4lF",
+            "type": "tool_call"
+          },
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "30100000000003"
+            },
+            "id": "call_lhgPbK5Ar6MTfZq6dw9cpNTN",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:59.941913+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 1543
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "input": "{\"ttn\": \"30100000000003\", \"days_in_branch\": 11, \"free_days\": 7, \"paid_days\": 4, \"fee_uah\": 80}",
+        "output": "У вас зараз дві посилки у відділенні:\n\n1. Посилка №30100000000002 (Київ, відділення 8) — зберігається 4 дні, зберігання ще безкоштовне, платити не потрібно.\n2. Посилка №30100000000003 (Одеса, відділення 2) — зберігається 11 днів, 4 дні вже платні, сума до сплати за зберігання: 80 грн.\n\nЯкщо потрібна детальніша інформація по якійсь із посилок — дайте знати!",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:19:01.364154+00:00",
+        "duration_ms": 1422,
+        "elapsed_ms": 2966
+      },
+      {
+        "step": 6,
+        "node": "formatter",
+        "input": "Оформи свою останню відповідь у структурованому вигляді. У answer перенеси текст цієї відповіді без змін і не згадуй у ньому інструменти. Під час роботи викликались інструменти: ['check_storage_fee', 'list_parcels'].",
+        "output": "answer='У вас зараз дві посилки у відділенні:\\n\\n1. Посилка №30100000000002 (Київ, відділення 8) — зберігається 4 дні, зберігання ще безкоштовне, платити не потрібно.\\n2. Посилка №30100000000003 (Одеса, відділення 2) — зберігається 11 днів, 4 дні вже платні, сума до сплати за зберігання: 80 грн.\\n\\nЯкщо потрібна детальніша інформація по якійсь із посилок — дайте знати!' confidence=1.0 sources=['check_storage_fee', 'list_parcels']",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:19:02.778048+00:00",
+        "duration_ms": 1414,
+        "elapsed_ms": 4380
+      }
+    ]
+  },
+  {
+    "query": "Де моя посилка 3010000000000?",
+    "total_steps": 4,
+    "total_time_ms": 3292,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Де моя посилка 3010000000000?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "3010000000000"
+            },
+            "id": "call_zaVedAfkMJU450XAucEPMTGI",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:19:03.617959+00:00",
+        "duration_ms": 839,
+        "elapsed_ms": 839
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "track_parcel({'ttn': '3010000000000'})",
+        "output": "Помилка валідації: Value error, Номер ТТН має складатися з 14 цифр, напр. '20450000001001'",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "3010000000000"
+            },
+            "id": "call_zaVedAfkMJU450XAucEPMTGI",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:19:03.622179+00:00",
+        "duration_ms": 4,
+        "elapsed_ms": 843
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Помилка валідації: Value error, Номер ТТН має складатися з 14 цифр, напр. '20450000001001'",
+        "output": "Вказаний номер ТТН має містити 14 цифр. Будь ласка, перевірте номер і надішліть його ще раз, щоб я міг знайти інформацію про вашу посилку.",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:19:05.052020+00:00",
+        "duration_ms": 1430,
+        "elapsed_ms": 2273
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Оформи свою останню відповідь у структурованому вигляді. У answer перенеси текст цієї відповіді без змін і не згадуй у ньому інструменти. Під час роботи викликались інструменти: ['track_parcel'].",
+        "output": "answer='Вказаний номер ТТН має містити 14 цифр. Будь ласка, перевірте номер і надішліть його ще раз, щоб я міг знайти інформацію про вашу посилку.' confidence=1.0 sources=['track_parcel']",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:19:06.070861+00:00",
+        "duration_ms": 1018,
+        "elapsed_ms": 3292
+      }
+    ]
+  },
+  {
+    "query": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+    "total_steps": 4,
+    "total_time_ms": 2172,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_0HAUspWEwC0AFiD7tE0bwfIB",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:19:07.097583+00:00",
+        "duration_ms": 1026,
+        "elapsed_ms": 1026
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "list_parcels({'status': 'у відділенні'})",
+        "output": "[{\"ttn\": \"30100000000002\", \"status\": \"у відділенні\", \"city\": \"Київ\", \"branch\": 8, \"arrived_at\": \"2026-12-16\"}, {\"ttn\": \"30100000000003\", \"status\": \"у відділенні\", \"city\": \"Одеса\", \"branch\": 2, \"arrived_at\": \"2026-12-09\"}]",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_0HAUspWEwC0AFiD7tE0bwfIB",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:19:07.099399+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 1028
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "перевірка запобіжників",
+        "output": "Роботу зупинено: досягнуто ліміт кроків (1).",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:19:07.099911+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 1028
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Роботу довелося зупинити достроково: досягнуто ліміт кроків (1). Склади часткову відповідь лише з уже отриманих даних. У answer спершу повідом про зупинку та її причину, далі напиши, що вдалося з'ясувати і чого для повної відповіді бракує. Не згадуй в answer інструменти. Якщо даних бракує, зменш confidence. Під час роботи викликались інструменти: ['list_parcels'].",
+        "output": "answer=\"Роботу довелося зупинити достроково через досягнення ліміту кроків. Вдалося з'ясувати, що у вас є дві посилки у відділеннях: одна у Києві (відділення 8), інша в Одесі (відділення 2). Для повної відповіді бракує інформації про вартість зберігання кожної з цих посилок.\" confidence=0.5 sources=['list_parcels']",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:19:08.243481+00:00",
+        "duration_ms": 1143,
+        "elapsed_ms": 2172
+      }
+    ]
+  }
+]

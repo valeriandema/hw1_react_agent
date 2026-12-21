@@ -1,0 +1,113 @@
+[
+  {
+    "test_id": "TC-001",
+    "complexity": "simple",
+    "query": "Де зараз моя посилка 30100000000001?",
+    "expected": "Посилка в дорозі до Дніпра, відділення №4",
+    "actual": "Ваша посилка з номером 30100000000001 зараз перебуває в дорозі до відділення №4 у місті Дніпро. Як тільки вона прибуде у відділення, я зможу надати додаткову інформацію.",
+    "status": "success",
+    "confidence": 1.0,
+    "steps": 2,
+    "expected_tools": [
+      "track_parcel"
+    ],
+    "tool_calls": [
+      "track_parcel"
+    ],
+    "tools_ok": true,
+    "elapsed_ms": 3291,
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "stop_reason": ""
+  },
+  {
+    "test_id": "TC-002",
+    "complexity": "medium",
+    "query": "Скільки коштує відправити посилку 1.5 кг з Києва до Львова і посилку 8 кг з Києва до Одеси?",
+    "expected": "Доставка: 70 грн до Львова і 110 грн до Одеси",
+    "actual": "Вартість доставки:\n\n- Посилка 1,5 кг з Києва до Львова — 70 грн.\n- Посилка 8 кг з Києва до Одеси — 110 грн.",
+    "status": "success",
+    "confidence": 1.0,
+    "steps": 2,
+    "expected_tools": [
+      "calculate_delivery_cost",
+      "calculate_delivery_cost"
+    ],
+    "tool_calls": [
+      "calculate_delivery_cost",
+      "calculate_delivery_cost"
+    ],
+    "tools_ok": true,
+    "elapsed_ms": 2857,
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "stop_reason": ""
+  },
+  {
+    "test_id": "TC-003",
+    "complexity": "complex",
+    "query": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+    "expected": "Дві посилки у відділенні: зберігання 0 і 80 грн",
+    "actual": "У вас зараз дві посилки у відділенні:\n\n1. Посилка №30100000000002 (Київ, відділення 8) — зберігається 4 дні, зберігання ще безкоштовне, платити не потрібно.\n2. Посилка №30100000000003 (Одеса, відділення 2) — зберігається 11 днів, 4 дні вже платні, сума до сплати за зберігання: 80 грн.\n\nЯкщо потрібна детальніша інформація по якійсь із посилок — дайте знати!",
+    "status": "success",
+    "confidence": 1.0,
+    "steps": 3,
+    "expected_tools": [
+      "list_parcels",
+      "check_storage_fee",
+      "check_storage_fee"
+    ],
+    "tool_calls": [
+      "list_parcels",
+      "check_storage_fee",
+      "check_storage_fee"
+    ],
+    "tools_ok": true,
+    "elapsed_ms": 4380,
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "stop_reason": ""
+  },
+  {
+    "test_id": "TC-004",
+    "complexity": "simple",
+    "query": "Де моя посилка 3010000000000?",
+    "expected": "Пояснення, що номер ТТН має містити 14 цифр",
+    "actual": "Вказаний номер ТТН має містити 14 цифр. Будь ласка, перевірте номер і надішліть його ще раз, щоб я міг знайти інформацію про вашу посилку.",
+    "status": "success",
+    "confidence": 1.0,
+    "steps": 2,
+    "expected_tools": [
+      "track_parcel"
+    ],
+    "tool_calls": [
+      "track_parcel"
+    ],
+    "tools_ok": true,
+    "elapsed_ms": 3293,
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "stop_reason": ""
+  },
+  {
+    "test_id": "TC-005",
+    "complexity": "complex",
+    "query": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+    "expected": "Часткова відповідь і повідомлення про ліміт кроків",
+    "actual": "Роботу довелося зупинити достроково через досягнення ліміту кроків. Вдалося з'ясувати, що у вас є дві посилки у відділеннях: одна у Києві (відділення 8), інша в Одесі (відділення 2). Для повної відповіді бракує інформації про вартість зберігання кожної з цих посилок.",
+    "status": "partial",
+    "confidence": 0.5,
+    "steps": 1,
+    "expected_tools": [
+      "list_parcels"
+    ],
+    "tool_calls": [
+      "list_parcels"
+    ],
+    "tools_ok": true,
+    "elapsed_ms": 2172,
+    "max_steps_reached": true,
+    "timeout_reached": false,
+    "stop_reason": "досягнуто ліміт кроків (1)"
+  }
+]

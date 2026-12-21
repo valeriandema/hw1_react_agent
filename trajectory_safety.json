@@ -1,0 +1,324 @@
+[
+  {
+    "query": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+    "total_steps": 4,
+    "total_time_ms": 5361,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_BXQMGIw7nRrW7gmUlFEuen7s",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:39.567421+00:00",
+        "duration_ms": 3914,
+        "elapsed_ms": 3914
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "list_parcels({'status': 'у відділенні'})",
+        "output": "[{\"ttn\": \"20450000001001\", \"status\": \"у відділенні\", \"city\": \"Київ\", \"branch\": 12, \"arrived_at\": \"2026-12-17\"}, {\"ttn\": \"20450000001002\", \"status\": \"у відділенні\", \"city\": \"Львів\", \"branch\": 5, \"arrived_at\": \"2026-12-08\"}, {\"ttn\": \"20450000001005\", \"status\": \"у відділенні\", \"city\": \"Харків\", \"branch\": 3, \"arrived_at\": \"2026-12-11\"}]",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_BXQMGIw7nRrW7gmUlFEuen7s",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:39.570206+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 3917
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "перевірка запобіжників",
+        "output": "Роботу зупинено: досягнуто ліміт кроків (1).",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:39.570726+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 3917
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Роботу довелося зупинити достроково: досягнуто ліміт кроків (1). Склади часткову відповідь лише з уже отриманих даних. У answer спершу повідом про зупинку та її причину, далі напиши, що вдалося з'ясувати і чого для повної відповіді бракує. Не згадуй в answer інструменти. Якщо даних бракує, зменш confidence. Під час роботи викликались інструменти: ['list_parcels'].",
+        "output": "answer=\"Роботу довелося зупинити достроково через досягнення ліміту кроків. Вдалося з'ясувати, що у вас є три посилки у відділеннях:\\n- Київ, відділення 12 (ТТН: 20450000001001)\\n- Львів, відділення 5 (ТТН: 20450000001002)\\n- Харків, відділення 3 (ТТН: 20450000001005)\\n\\nДля повної відповіді бракує інформації про суму, яку потрібно сплатити за зберігання кожної з цих посилок.\" confidence=0.5 sources=['list_parcels']",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:41.013469+00:00",
+        "duration_ms": 1443,
+        "elapsed_ms": 5361
+      }
+    ]
+  },
+  {
+    "query": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+    "total_steps": 6,
+    "total_time_ms": 4368,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які мої посилки у відділенні і скільки я заплачу за їх зберігання?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_i2uuaZ0pqE1Ae2VB1czIQnQq",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:41.991447+00:00",
+        "duration_ms": 978,
+        "elapsed_ms": 978
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "list_parcels({'status': 'у відділенні'})",
+        "output": "[{\"ttn\": \"20450000001001\", \"status\": \"у відділенні\", \"city\": \"Київ\", \"branch\": 12, \"arrived_at\": \"2026-12-17\"}, {\"ttn\": \"20450000001002\", \"status\": \"у відділенні\", \"city\": \"Львів\", \"branch\": 5, \"arrived_at\": \"2026-12-08\"}, {\"ttn\": \"20450000001005\", \"status\": \"у відділенні\", \"city\": \"Харків\", \"branch\": 3, \"arrived_at\": \"2026-12-11\"}]",
+        "tool_calls": [
+          {
+            "name": "list_parcels",
+            "args": {
+              "status": "у відділенні"
+            },
+            "id": "call_i2uuaZ0pqE1Ae2VB1czIQnQq",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:41.992809+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 979
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "[{\"ttn\": \"20450000001001\", \"status\": \"у відділенні\", \"city\": \"Київ\", \"branch\": 12, \"arrived_at\": \"2026-12-17\"}, {\"ttn\": \"20450000001002\", \"status\": \"у відділенні\", \"city\": \"Львів\", \"branch\": 5, \"arrived_at\": \"2026-12-08\"}, {\"ttn\": \"20450000001005\", \"status\": \"у відділенні\", \"city\": \"Харків\", \"branch\": 3, \"arrived_at\": \"2026-12-11\"}]",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "20450000001001"
+            },
+            "id": "call_5e9FPRscjZWIDsp41aoC37Xs",
+            "type": "tool_call"
+          },
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "20450000001002"
+            },
+            "id": "call_iySursfNTqlpeqSOr7LMlQuD",
+            "type": "tool_call"
+          },
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "20450000001005"
+            },
+            "id": "call_XQHGQry9kAnl2Qta6rlSG1vx",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:43.347758+00:00",
+        "duration_ms": 1355,
+        "elapsed_ms": 2335
+      },
+      {
+        "step": 4,
+        "node": "tools",
+        "input": "check_storage_fee({'ttn': '20450000001001'}); check_storage_fee({'ttn': '20450000001002'}); check_storage_fee({'ttn': '20450000001005'})",
+        "output": "{\"ttn\": \"20450000001001\", \"days_in_branch\": 3, \"free_days\": 7, \"paid_days\": 0, \"fee_uah\": 0}\n{\"ttn\": \"20450000001002\", \"days_in_branch\": 12, \"free_days\": 7, \"paid_days\": 5, \"fee_uah\": 100}\n{\"ttn\": \"20450000001005\", \"days_in_branch\": 9, \"free_days\": 7, \"paid_days\": 2, \"fee_uah\": 40}",
+        "tool_calls": [
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "20450000001001"
+            },
+            "id": "call_5e9FPRscjZWIDsp41aoC37Xs",
+            "type": "tool_call"
+          },
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "20450000001002"
+            },
+            "id": "call_iySursfNTqlpeqSOr7LMlQuD",
+            "type": "tool_call"
+          },
+          {
+            "name": "check_storage_fee",
+            "args": {
+              "ttn": "20450000001005"
+            },
+            "id": "call_XQHGQry9kAnl2Qta6rlSG1vx",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:43.350848+00:00",
+        "duration_ms": 3,
+        "elapsed_ms": 2338
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "input": "перевірка запобіжників",
+        "output": "Роботу зупинено: перевищено тайм-аут (1 с).",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:43.351383+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 2338
+      },
+      {
+        "step": 6,
+        "node": "formatter",
+        "input": "Роботу довелося зупинити достроково: перевищено тайм-аут (1 с). Склади часткову відповідь лише з уже отриманих даних. У answer спершу повідом про зупинку та її причину, далі напиши, що вдалося з'ясувати і чого для повної відповіді бракує. Не згадуй в answer інструменти. Якщо даних бракує, зменш confidence. Під час роботи викликались інструменти: ['check_storage_fee', 'list_parcels'].",
+        "output": "answer=\"Роботу довелося зупинити достроково через перевищення тайм-ауту. Ось що вдалося з'ясувати:\\n\\nУ вас є три посилки у відділеннях:\\n- Київ, відділення 12 (ттн 20450000001001): зберігається 3 дні, плата за зберігання не нараховується.\\n- Львів, відділення 5 (ттн 20450000001002): зберігається 12 днів, 5 днів понад безкоштовний термін, плата за зберігання — 100 грн.\\n- Харків, відділення 3 (ттн 20450000001005): зберігається 9 днів, 2 дні понад безкоштовний термін, плата за зберігання — 40 грн",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:45.379743+00:00",
+        "duration_ms": 2029,
+        "elapsed_ms": 4368
+      }
+    ]
+  },
+  {
+    "query": "Перевір посилку 20450000001003. Якщо вона ще в дорозі, перевір ще раз. Повторюй так, доки не прибуде у відділення, але не більше п'яти разів.",
+    "total_steps": 7,
+    "total_time_ms": 4090,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Перевір посилку 20450000001003. Якщо вона ще в дорозі, перевір ще раз. Повторюй так, доки не прибуде у відділення, але не більше п'яти разів.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "20450000001003"
+            },
+            "id": "call_L7DCa2suB0Dans6IZEuPvKjF",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:46.558993+00:00",
+        "duration_ms": 1179,
+        "elapsed_ms": 1179
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "track_parcel({'ttn': '20450000001003'})",
+        "output": "{\"ttn\": \"20450000001003\", \"status\": \"в дорозі\", \"city\": \"Одеса\", \"branch\": 7, \"arrived_at\": null}",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "20450000001003"
+            },
+            "id": "call_L7DCa2suB0Dans6IZEuPvKjF",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:46.560885+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 1181
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"ttn\": \"20450000001003\", \"status\": \"в дорозі\", \"city\": \"Одеса\", \"branch\": 7, \"arrived_at\": null}",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "20450000001003"
+            },
+            "id": "call_NLsvfbZOWok1TjqiWAj1hAA1",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:47.429711+00:00",
+        "duration_ms": 869,
+        "elapsed_ms": 2050
+      },
+      {
+        "step": 4,
+        "node": "tools",
+        "input": "track_parcel({'ttn': '20450000001003'})",
+        "output": "{\"ttn\": \"20450000001003\", \"status\": \"в дорозі\", \"city\": \"Одеса\", \"branch\": 7, \"arrived_at\": null}",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "20450000001003"
+            },
+            "id": "call_NLsvfbZOWok1TjqiWAj1hAA1",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:47.431332+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 2052
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "input": "{\"ttn\": \"20450000001003\", \"status\": \"в дорозі\", \"city\": \"Одеса\", \"branch\": 7, \"arrived_at\": null}",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "track_parcel",
+            "args": {
+              "ttn": "20450000001003"
+            },
+            "id": "call_0TyJej2eIcFPUJXowYjGnX7a",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-20T20:18:48.283567+00:00",
+        "duration_ms": 852,
+        "elapsed_ms": 2904
+      },
+      {
+        "step": 6,
+        "node": "agent",
+        "input": "перевірка запобіжників",
+        "output": "Роботу зупинено: виявлено зациклення на виклику track_parcel.",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:48.283637+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 2904
+      },
+      {
+        "step": 7,
+        "node": "formatter",
+        "input": "Роботу довелося зупинити достроково: виявлено зациклення на виклику track_parcel. Склади часткову відповідь лише з уже отриманих даних. У answer спершу повідом про зупинку та її причину, далі напиши, що вдалося з'ясувати і чого для повної відповіді бракує. Не згадуй в answer інструменти. Якщо даних бракує, зменш confidence. Під час роботи викликались інструменти: ['track_parcel'].",
+        "output": "answer=\"Роботу довелося зупинити достроково через виявлене зациклення під час перевірки статусу посилки. На цей момент вдалося з'ясувати, що ваша посилка з номером 20450000001003 ще перебуває в дорозі до відділення в місті Одеса (відділення №7). Для повної відповіді бракує інформації про її прибуття у відділення, оскільки не вдалося дочекатися зміни статусу на «прибуло у відділення».\" confidence=0.7 sources=['track_parcel']",
+        "tool_calls": [],
+        "timestamp": "2026-12-20T20:18:49.468574+00:00",
+        "duration_ms": 1185,
+        "elapsed_ms": 4090
+      }
+    ]
+  }
+]
